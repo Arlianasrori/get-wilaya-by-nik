@@ -22,9 +22,9 @@ FROM scratch
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
 # Copy static binary
-COPY --from=builder /app/target/x86_64-unknown-linux-musl/release/rust-renang /app
-COPY --from=builder /app/public /public
+COPY --from=builder /app/target/x86_64-unknown-linux-musl/release/wilaya-api /app
+COPY --from=builder /app/wilayah.db /wilayah.db
 
-EXPOSE 3005
+EXPOSE 3000
 
 CMD ["/app"]
