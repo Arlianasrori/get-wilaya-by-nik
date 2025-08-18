@@ -38,5 +38,6 @@ jobs :
           port: ${{ secrets.SSH_PORT }}
           script: |
             docker pull arlianasrori/wilaya-nik:latest
+            cd wilaya-nik
             docker stop wilaya-nik || true && docker rm wilaya-nik || true
-            sudo docker run -d --name wilaya-nik -p 3006:3000 arlianasrori/wilaya-nik
+            sudo docker run -d --name wilaya-nik -p 3006:3000 -v $(pwd)/.env:/.env -v renang_public:/public arlianasrori/renang-backend
